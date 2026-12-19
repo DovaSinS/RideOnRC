@@ -39,17 +39,23 @@ const uint8_t CH_STEER    = 4;   // left stick left/right (springs back to centr
 const uint8_t CH_THROTTLE = 2;   // right stick up/down (springs back to centre)
 const uint8_t CH_ARM      = 5;   // SWA: down = armed, up = motors off
 const uint8_t CH_SPEED    = 6;   // SWC: up = slow, middle = medium, down = fast
+const uint8_t CH_ACCEL    = 7;   // VrA: left = 2500 ms soft-start, right = 0 ms instant power & reverse
+const uint8_t CH_DECEL    = 8;   // VrB: left = 4000 ms slow roll-out, mid = 2000 ms, right = 0 ms instant brake
 
 // Top speed for each SWC position, in percent
-const uint8_t SPEED_LOW  = 30;
-const uint8_t SPEED_MID  = 60;
-const uint8_t SPEED_HIGH = 100;
+const uint8_t SPEED_LOW  = 70;   // ~12.6V on fresh pack
+const uint8_t SPEED_MID  = 83;   // ~15.0V on fresh pack
+const uint8_t SPEED_HIGH = 100;  // ~18.0V on fresh pack
 
-// Ramping: milliseconds from stopped to full speed, and from full speed to stopped
-const uint16_t ACCEL_MS = 1500;
-const uint16_t DECEL_MS = 600;
+// Ramping fallback (when CH7/CH8 aren't assigned) and VrA/VrB knob max ranges
+const uint16_t ACCEL_MS     = 1500;
+const uint16_t DECEL_MS     = 600;
+const uint16_t ACCEL_MAX_MS = 2500;
+const uint16_t DECEL_MAX_MS = 4000;
 
 const int16_t  STICK_DEADBAND    = 40;    // out of 1000; ignore tiny stick movement
+const int16_t  THROTTLE_FULL_AT  = 800;   // out of 1000 (80%); stick past this snaps to 100%
+const int16_t  STEER_FULL_AT     = 800;   // out of 1000 (80%); stick past this snaps to 100%
 const uint16_t SIGNAL_TIMEOUT_MS = 250;   // no radio for this long = stop
 
 // Flip these if a stick or motor works backwards
@@ -60,7 +66,9 @@ const bool INVERT_MOTOR_B  = false;
 
 // MODE_DRIVE_STEER: steering motor power in percent. A plain steering motor keeps
 // pushing against the end stop while the stick is held, so keep this moderate.
-const uint8_t STEER_POWER = 70;
+const uint8_t  STEER_POWER       = 83;    // ~15.0V full time
+const uint16_t STEER_HOLD_MAX_MS = 2500;  // back off after holding full lock for 2.5 s
+const uint8_t  STEER_HOLD_POWER  = 35;    // cooler hold power to protect steering motor
 
 // MODE_TANK: how hard the car turns, in percent
 const uint8_t TURN_GAIN = 60;
@@ -226,6 +234,14 @@ uint8_t speedLimit() {
 
 bool armSwitchOn() { return hasChannel(CH_ARM) && channelUs(CH_ARM) > 1700; }
 
+// Maps a 1000..2000 us knob to maxMs..0 ms (full right >=1950 us = 0 ms instant).
+uint16_t knobRampMs(uint8_t ch, uint16_t maxMs, uint16_t fallbackMs) {
+  if (!hasChannel(ch)) return fallbackMs;
+  int32_t us = constrain((int32_t)channelUs(ch), 1000, 2000);
+  if (us >= 1950) return 0;
+  return (uint16_t)((uint32_t)(1950 - us) * maxMs / 950);
+}
+
 // ============================ MOTORS ============================
 
 // Change towards target by at most one step per loop. Slowing down uses the
@@ -272,14 +288,26 @@ int16_t steeringOutput(int16_t steer) {
   int32_t limit = (int32_t)STEER_POWER * 10;
   return constrain(error * STEER_KP, -limit, limit);
 #else
-  return (int32_t)steer * STEER_POWER / 100;
+  static int8_t   holdDir = 0;
+  static uint16_t holdMs  = 0;
+  int8_t dir = (steer > 0) ? 1 : (steer < 0 ? -1 : 0);
+  if (dir == 0 || dir != holdDir) {
+    holdDir = dir;
+    holdMs  = 0;
+  } else if (holdMs < STEER_HOLD_MAX_MS) {
+    holdMs += LOOP_MS;
+  }
+  uint8_t pwr = (holdMs >= STEER_HOLD_MAX_MS) ? STEER_HOLD_POWER : STEER_POWER;
+  return (int32_t)steer * pwr / 100;
 #endif
 }
 
 // ============================ MAIN ============================
 
-bool    armed           = false;
-bool    armSwitchSeenOff = false;   // after power-up, SWA must be seen off before arming
+bool     armed            = false;
+bool     armSwitchSeenOff = false;   // after power-up, SWA must be seen off before arming
+uint16_t curAccelMs       = ACCEL_MS;
+uint16_t curDecelMs       = DECEL_MS;
 int16_t outA = 0, outB = 0;
 int16_t thr = 0, str = 0;
 
@@ -321,7 +349,7 @@ void updateLed(uint32_t now) {
 #if DEBUG
 void printStatus() {
   Serial.print(signalOk ? F("RX ok  ") : F("NO RX  "));
-  for (uint8_t i = 1; i <= 6; i++) {
+  for (uint8_t i = 1; i <= 8; i++) {
     Serial.print(channelUs(i));
     Serial.print(' ');
   }
@@ -329,6 +357,8 @@ void printStatus() {
   Serial.print(F(" str "));   Serial.print(str);
   Serial.print(armed ? F(" | ARMED ") : F(" | off   "));
   Serial.print(speedLimit()); Serial.print('%');
+  Serial.print(F(" | acc ")); Serial.print(curAccelMs);
+  Serial.print(F(" brk "));   Serial.print(curDecelMs);
   Serial.print(F(" | A "));   Serial.print(outA);
   Serial.print(F(" B "));     Serial.print(outB);
 #if VBAT_SENSE
@@ -353,7 +383,11 @@ void loop() {
   readReceiver();
   updateBattery();
   thr = stick(CH_THROTTLE, INVERT_THROTTLE);
+  if (thr > THROTTLE_FULL_AT)       thr = 1000;
+  else if (thr < -THROTTLE_FULL_AT) thr = -1000;
   str = stick(CH_STEER, INVERT_STEER);
+  if (str > STEER_FULL_AT)       str = 1000;
+  else if (str < -STEER_FULL_AT) str = -1000;
 
   // Arming: switch on, stick centred, and (after power-up) the switch was seen off.
   // Losing the signal, flicking SWA up or a flat battery disarms immediately.
@@ -364,8 +398,10 @@ void loop() {
     armed = true;
   }
 
-  const int16_t accelStep = (int32_t)1000 * LOOP_MS / ACCEL_MS + 1;
-  const int16_t decelStep = (int32_t)1000 * LOOP_MS / DECEL_MS + 1;
+  curAccelMs = knobRampMs(CH_ACCEL, ACCEL_MAX_MS, ACCEL_MS);
+  curDecelMs = knobRampMs(CH_DECEL, DECEL_MAX_MS, DECEL_MS);
+  const int16_t accelStep = (curAccelMs == 0) ? 2000 : (int16_t)((int32_t)1000 * LOOP_MS / curAccelMs + 1);
+  const int16_t decelStep = (curDecelMs == 0) ? 2000 : (int16_t)((int32_t)1000 * LOOP_MS / curDecelMs + 1);
 
   if (!armed) {
     outA = 0;     // stop now (motor braked), no ramp
@@ -381,10 +417,13 @@ void loop() {
       left  = left  * 1000 / biggest;
       right = right * 1000 / biggest;
     }
-    outA = rampToward(outA, left  * limit / 100, accelStep, decelStep);
-    outB = rampToward(outB, right * limit / 100, accelStep, decelStep);
+    int16_t tgtA = left  * limit / 100;
+    int16_t tgtB = right * limit / 100;
+    outA = (tgtA != 0 && curAccelMs == 0) ? tgtA : rampToward(outA, tgtA, accelStep, decelStep);
+    outB = (tgtB != 0 && curAccelMs == 0) ? tgtB : rampToward(outB, tgtB, accelStep, decelStep);
 #else
-    outA = rampToward(outA, (int32_t)thr * limit / 100, accelStep, decelStep);
+    int16_t tgtA = (int32_t)thr * limit / 100;
+    outA = (tgtA != 0 && curAccelMs == 0) ? tgtA : rampToward(outA, tgtA, accelStep, decelStep);
     outB = steeringOutput(str);   // steering responds straight away
 #endif
   }

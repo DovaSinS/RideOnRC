@@ -92,9 +92,11 @@ drop as the pack drains: at 18V the 100% speed gives about 15.4V.
 
 | SwC | `SPEED_*` | Volts (fresh pack) |
 |---|---|---|
-| Up | 30 | ~5.4V |
-| Middle | 60 | ~10.8V |
+| Up | 70 | ~12.6V |
+| Middle | 83 | ~15.0V |
 | Down | 100 | ~18V: over a 12V motor's rating, so there's a burn-out and gearbox risk |
+
+Steering runs at `STEER_POWER = 83` (~15.0V) and automatically backs off to `STEER_HOLD_POWER = 35` after `STEER_HOLD_MAX_MS = 2500` ms at full lock. Both throttle and steering snap to 100% past 80% stick (`THROTTLE_FULL_AT = 800`, `STEER_FULL_AT = 800`).
 
 Changing these is a speed-limit change: ask first (safety rule 1).
 
@@ -111,9 +113,10 @@ Changing these is a speed-limit change: ask first (safety rule 1).
 ## Transmitter (FS-i6X)
 
 - Channels: CH2 = throttle (right stick up/down), CH4 = steering (left stick left/right),
-  CH5 = SwA arm / kill, CH6 = SwC speed (30 / 60 / 100 %).
-- System → Aux. switches: SwA and SwC on. Functions setup → Aux. channels: CH5 = SwA,
-  CH6 = SwC.
+  CH5 = SwA arm / kill, CH6 = SwC speed (70 / 83 / 100 %), CH7 = VrA accel (2500..0 ms, optional),
+  CH8 = VrB brake (4000..0 ms, optional).
+- System → Aux. switches: SwA and SwC on, Ch = 8. Functions setup → Aux. channels: CH5 = SwA,
+  CH6 = SwC, CH7 = VrA, CH8 = VrB.
 - The receiver must be powered and bound (e.g. on the Nano over USB) for the RX setup
   settings to save.
 - System → RX setup → Output mode → PPM, then power-cycle the receiver.
@@ -132,14 +135,15 @@ Changing these is a speed-limit change: ask first (safety rule 1).
 
 ## Serial Monitor (115200 baud, 5 lines a second)
 
-`RX ok  1500 1500 1000 1500 1000 1500 | thr 0 str 0 | off   60% | A 0 B 0`
+`RX ok  1500 1500 1000 1500 1000 1500 1500 1500 | thr 0 str 0 | off   83% | acc 1500 brk 600 | A 0 B 0`
 
 From left to right this shows:
 - `RX ok` or `NO RX`;
-- CH1–CH6 in µs;
+- CH1–CH8 in µs;
 - the throttle and steer values;
 - `off` or `ARMED`;
 - the speed limit;
+- the `acc` / `brk` ramp times in ms;
 - the motor A and B outputs.
 
 **LED:** fast blink = no radio, slow blink = radio OK but not armed, solid = armed.

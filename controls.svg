@@ -38,7 +38,7 @@
   <rect x="0" y="54" width="1040" height="18" fill="url(#hdr)"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="28" y="33" font-size="23" font-weight="800" fill="#f8fafc">FlySky FS-i6X <tspan fill="#38bdf8">Controller &amp; Menu Setup Guide</tspan></text>
-    <text x="28" y="56" font-size="13" fill="#cbd5e1">Where every stick, switch, power slider, and menu setting lives for RideOnRC (default sketch)</text>
+    <text x="28" y="56" font-size="13" fill="#cbd5e1">Where every stick, switch, knob, power slider, and menu setting lives for RideOnRC</text>
     <rect x="854" y="21" width="158" height="28" rx="14" fill="#0284c7" opacity="0.24" stroke="#38bdf8" stroke-width="1"/>
     <text x="933" y="39" font-size="11" font-weight="700" fill="#7dd3fc" text-anchor="middle">MODE 2 · PPM (D2)</text>
   </g>
@@ -95,16 +95,18 @@
     <circle cx="428" cy="158" r="8.5" fill="#64748b" stroke="#111827" stroke-width="1.2"/>
     <text x="428" y="180" font-size="9" font-weight="600" fill="#94a3b8" text-anchor="middle">SwB</text>
 
-    <!-- VrA & VrB knobs (spare) -->
+    <!-- VrA (PURPLE - CH7 accel) & VrB (TEAL - CH8 brake) knobs -->
+    <circle cx="486" cy="158" r="18" fill="#a855f7" opacity="0.22" stroke="#a855f7" stroke-width="2"/>
     <circle cx="486" cy="158" r="13.5" fill="url(#knob-metal)" stroke="#0f172a" stroke-width="1.6"/>
-    <circle cx="486" cy="158" r="9.5" fill="#374151" stroke="#94a3b8" stroke-width="0.8"/>
-    <line x1="486" y1="158" x2="486" y2="149" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-    <text x="486" y="183" font-size="9" font-weight="600" fill="#94a3b8" text-anchor="middle">VrA</text>
+    <circle cx="486" cy="158" r="9.5" fill="#374151" stroke="#c084fc" stroke-width="1"/>
+    <line x1="486" y1="158" x2="486" y2="149" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
+    <text x="486" y="187" font-size="8.6" font-weight="800" fill="#e9d5ff" text-anchor="middle">VrA (CH7)</text>
 
+    <circle cx="554" cy="158" r="18" fill="#14b8a6" opacity="0.22" stroke="#14b8a6" stroke-width="2"/>
     <circle cx="554" cy="158" r="13.5" fill="url(#knob-metal)" stroke="#0f172a" stroke-width="1.6"/>
-    <circle cx="554" cy="158" r="9.5" fill="#374151" stroke="#94a3b8" stroke-width="0.8"/>
-    <line x1="554" y1="158" x2="554" y2="149" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-    <text x="554" y="183" font-size="9" font-weight="600" fill="#94a3b8" text-anchor="middle">VrB</text>
+    <circle cx="554" cy="158" r="9.5" fill="#374151" stroke="#5eead4" stroke-width="1"/>
+    <line x1="554" y1="158" x2="554" y2="149" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+    <text x="554" y="187" font-size="8.6" font-weight="800" fill="#99f6e4" text-anchor="middle">VrB (CH8)</text>
 
     <!-- SwC (AMBER - CH6 3-way speed) -->
     <circle cx="612" cy="158" r="18" fill="#f59e0b" opacity="0.24" stroke="#f59e0b" stroke-width="2"/>
@@ -174,7 +176,7 @@
       <rect x="566" y="384" width="3" height="7"/><rect x="571" y="382" width="3" height="9"/>
       <line x1="456" y1="396" x2="584" y2="396" stroke="#365314" stroke-width="0.8"/>
       <text x="520" y="416" font-size="13.5" font-weight="800" text-anchor="middle">RideOnRC</text>
-      <text x="520" y="429" font-size="8" font-weight="700" text-anchor="middle">RX: PPM · CH1–CH6</text>
+      <text x="520" y="429" font-size="8" font-weight="700" text-anchor="middle">RX: PPM · CH1–CH8</text>
       <text x="460" y="441" font-size="7.5" font-weight="700">TX 5.8V</text>
       <text x="580" y="441" font-size="7.5" font-weight="700" text-anchor="end">RX OK</text>
     </g>
@@ -226,19 +228,19 @@
     <rect x="22" y="250" width="282" height="29" rx="10" fill="#f0f9ff"/>
     <rect x="22" y="265" width="282" height="14" fill="#f0f9ff"/>
     <text x="36" y="269" font-size="12.2" font-weight="800" fill="#0369a1">Left Stick — STEERING (CH4)</text>
-    <text x="36" y="298" font-size="11" fill="#0f172a"><tspan font-weight="700">Left / Right:</tspan> turns front wheels</text>
-    <text x="36" y="317" font-size="10.2" fill="#475569">• Springs back to centre when let go.</text>
-    <text x="36" y="335" font-size="10" fill="#64748b">• Up / Down (CH3) is unused in this build.</text>
+    <text x="36" y="298" font-size="11" fill="#0f172a"><tspan font-weight="700">Left / Right:</tspan> turns wheels (83% / ~15V)</text>
+    <text x="36" y="317" font-size="10.2" fill="#475569">• Past 80% snaps to 100% full power.</text>
+    <text x="36" y="335" font-size="10" fill="#64748b">• Auto cools down to 35% after 2.5 s hold.</text>
 
     <!-- Buttons Card -->
     <rect x="22" y="372" width="282" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
     <rect x="22" y="372" width="282" height="28" rx="10" fill="#e2e8f0"/>
     <rect x="22" y="386" width="282" height="14" fill="#e2e8f0"/>
-    <text x="36" y="391" font-size="11.8" font-weight="800" fill="#334155">Menu &amp; Bind Buttons</text>
-    <text x="36" y="418" font-size="10.6" fill="#0f172a">• Hold <tspan font-weight="800">OK</tspan> (2 sec): open menu</text>
-    <text x="36" y="437" font-size="10.6" fill="#b91c1c" font-weight="700">• Hold CANCEL: SAVE (tapping discards!)</text>
-    <text x="36" y="456" font-size="10.6" fill="#0f172a">• <tspan font-weight="800">BIND KEY</tspan>: hold on power-up to pair RX</text>
-    <text x="36" y="476" font-size="9.8" fill="#64748b">Spare controls: <tspan font-weight="700">SwB, SwD, VrA, VrB</tspan></text>
+    <text x="36" y="391" font-size="11.6" font-weight="800" fill="#334155">Knobs (CH7–CH8) &amp; Menu Buttons</text>
+    <text x="36" y="416" font-size="10.2" fill="#0f172a"><tspan font-weight="800" fill="#7e22ce">VrA (CH7):</tspan> Accel — 2.5 s soft ↔ 0 s instant</text>
+    <text x="36" y="435" font-size="10.2" fill="#0f172a"><tspan font-weight="800" fill="#0f766e">VrB (CH8):</tspan> Brake — 4 s coast · 2 s mid · 0 s hard</text>
+    <text x="36" y="455" font-size="10.2" fill="#0f172a">• Hold <tspan font-weight="800">OK</tspan>: menu  ·  <tspan font-weight="800" fill="#b91c1c">Hold CANCEL: SAVE</tspan></text>
+    <text x="36" y="474" font-size="10" fill="#475569">• <tspan font-weight="800">BIND KEY</tspan>: hold on power-up to pair RX</text>
   </g>
 
   <!-- ==================== RIGHT CALLOUT CARDS ==================== -->
@@ -248,10 +250,10 @@
     <rect x="736" y="100" width="282" height="29" rx="10" fill="#fffbeb"/>
     <rect x="736" y="115" width="282" height="14" fill="#fffbeb"/>
     <text x="750" y="119" font-size="12.2" font-weight="800" fill="#b45309">SwC — 3-WAY SPEED LIMIT (CH6)</text>
-    <text x="750" y="149" font-size="11.2" fill="#0f172a"><tspan font-weight="800">UP:</tspan> 30% (~5V) — best for testing</text>
-    <text x="750" y="170" font-size="11.2" fill="#0f172a"><tspan font-weight="800">MID:</tspan> 60% (~11V) — about stock speed</text>
+    <text x="750" y="149" font-size="11.2" fill="#0f172a"><tspan font-weight="800">UP:</tspan> 70% (~12.6V) — stock 12V feel</text>
+    <text x="750" y="170" font-size="11.2" fill="#0f172a"><tspan font-weight="800">MID:</tspan> 83% (~15V) — brisk cruising</text>
     <text x="750" y="191" font-size="11.2" fill="#0f172a"><tspan font-weight="800" fill="#b91c1c">DOWN:</tspan> 100% (~18V) — <tspan fill="#b91c1c" font-weight="700">short bursts!</tspan></text>
-    <text x="750" y="210" font-size="9.6" fill="#64748b">Default RideOnRC.ino speed settings</text>
+    <text x="750" y="210" font-size="9.6" fill="#64748b">Matches RideOnRC.ino · spare: SwB, SwD</text>
 
     <!-- Right Stick Card -->
     <rect x="736" y="240" width="282" height="106" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
@@ -259,8 +261,8 @@
     <rect x="736" y="255" width="282" height="14" fill="#fff7ed"/>
     <text x="750" y="259" font-size="12.2" font-weight="800" fill="#c2410c">Right Stick — THROTTLE (CH2)</text>
     <text x="750" y="288" font-size="11.2" fill="#0f172a"><tspan font-weight="700">UP:</tspan> Forward   ·   <tspan font-weight="700">DOWN:</tspan> Reverse</text>
-    <text x="750" y="308" font-size="10.2" fill="#475569">• Let go → smooth soft stop &amp; brake.</text>
-    <text x="750" y="326" font-size="10" fill="#64748b">• Left / Right (CH1) is unused here.</text>
+    <text x="750" y="308" font-size="10.2" fill="#475569">• Past 80% snaps to 100% full power.</text>
+    <text x="750" y="326" font-size="10" fill="#64748b">• Ramp &amp; brake tuned live by VrA / VrB.</text>
 
     <!-- Power Switch Card -->
     <rect x="736" y="362" width="282" height="132" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
@@ -280,7 +282,7 @@
     <rect x="22" y="514" width="490" height="30" rx="10" fill="#eff6ff"/>
     <rect x="22" y="530" width="490" height="14" fill="#eff6ff"/>
     <text x="38" y="534" font-size="12.5" font-weight="800" fill="#1d4ed8">MENU PART A — Hold OK → System</text>
-    <text x="38" y="563" font-size="11.2" fill="#0f172a"><tspan font-weight="800">1. Aux. switches:</tspan> turn <tspan font-weight="700">SwA</tspan> and <tspan font-weight="700">SwC</tspan> <tspan fill="#15803d" font-weight="700">On</tspan></text>
+    <text x="38" y="563" font-size="11.2" fill="#0f172a"><tspan font-weight="800">1. Aux. switches:</tspan> <tspan font-weight="700">SwA</tspan> &amp; <tspan font-weight="700">SwC</tspan> <tspan fill="#15803d" font-weight="700">On</tspan>, set <tspan font-weight="700">Ch = 8</tspan> <tspan fill="#64748b" font-size="10">(for VrA/VrB)</tspan></text>
     <text x="38" y="586" font-size="11.2" fill="#0f172a"><tspan font-weight="800">2. RX setup → Output mode:</tspan> set to <tspan font-weight="700">PPM</tspan> <tspan fill="#64748b" font-size="10">(then replug USB to restart RX)</tspan></text>
     <text x="38" y="609" font-size="11.2" fill="#0f172a"><tspan font-weight="800">3. RX setup → Failsafe:</tspan> SwA UP, sticks centred, <tspan font-weight="700">CH5 &amp; CH2 = On</tspan></text>
     <text x="38" y="630" font-size="9.8" fill="#64748b">Note: RX setup only saves while the receiver is powered on (e.g. on Nano USB).</text>
@@ -290,8 +292,8 @@
     <rect x="528" y="514" width="490" height="30" rx="10" fill="#fff7ed"/>
     <rect x="528" y="530" width="490" height="14" fill="#fff7ed"/>
     <text x="544" y="534" font-size="12.5" font-weight="800" fill="#c2410c">MENU PART B — Hold OK → Functions setup</text>
-    <text x="544" y="563" font-size="11.2" fill="#0f172a"><tspan font-weight="800">1. Aux. channels:</tspan> set <tspan font-weight="700">Channel 5 = SwA</tspan> (arm / kill)</text>
-    <text x="544" y="586" font-size="11.2" fill="#0f172a"><tspan font-weight="800">2. Aux. channels:</tspan> set <tspan font-weight="700">Channel 6 = SwC</tspan> (speed limit)</text>
+    <text x="544" y="563" font-size="11.2" fill="#0f172a"><tspan font-weight="800">1. Aux. channels:</tspan> <tspan font-weight="700">CH5 = SwA</tspan> (arm/kill) · <tspan font-weight="700">CH6 = SwC</tspan> (speed)</text>
+    <text x="544" y="586" font-size="11.2" fill="#0f172a"><tspan font-weight="800">2. Aux. channels:</tspan> <tspan font-weight="700">CH7 = VrA</tspan> (accel) · <tspan font-weight="700">CH8 = VrB</tspan> (brake) <tspan fill="#64748b" font-size="10">(optional)</tspan></text>
     <text x="544" y="609" font-size="11.2" fill="#b91c1c" font-weight="800">3. HOLD CANCEL to save! (Tapping CANCEL throws away changes)</text>
     <text x="544" y="630" font-size="9.8" fill="#64748b">Note: Aux. channels are stored in the transmitter — RX picks them up automatically.</text>
 

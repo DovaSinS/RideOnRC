@@ -41,10 +41,10 @@ I wanted something reliable. A proper RC radio gives you real range, a hardware 
 
 ### What it does
 
-- **Smooth throttle:** push the stick a little to go slow, all the way to go fast.
-- **3 top speeds on one switch (`SwC`):** 30%, 60%, and 100% *(easy to change in the code, or ask an AI)*. I mostly leave it on 100% and only push full throttle when it needs a boost to get over something. Steering is capped at **70%** (`STEER_POWER`) at all times.
+- **Smooth throttle:** push the stick a little to go slow, and push past **80%** to snap straight to **100%** for quick full-power bursts.
+- **3 top speeds on one switch (`SwC`):** **70%** (~12.6V), **83%** (~15V), and **100%** (~18V) *(easy to change in the code, or ask an AI)*. Steering runs at **83%** (~15V, `STEER_POWER`), snaps to **100%** past 80% stick, and automatically backs off to **35%** after **2.5 s** at full lock so the motor stays cool.
 - **Arm / kill switch (`SwA`):** flip it up and everything stops at once.
-- **Soft start & soft stop:** ramps speed smoothly to protect the plastic gearboxes.
+- **Live soft-start & brake dials (`VrA` / `VrB`):** tune ramp times on the fly — **`VrA` (`CH7`)** dials soft-start from **2.5 s** (left) down to **0 s** instant power & reverse (right), and **`VrB` (`CH8`)** dials braking/coast from **4 s** slow roll-out (left) through **2 s** (middle) to **0 s** instant brake (right). *(If `CH7`/`CH8` aren't assigned, it safely falls back to 1.5 s accel / 0.6 s brake.)*
 - **Failsafe:** stops by itself if the radio signal is lost.
 
 ### Speed switch & motor voltage
@@ -53,8 +53,8 @@ Most kids' ride-on cars have **12V** motors. This build runs them on an **18V** 
 
 | Speed switch (`SwC`) | Top speed | Motor gets about | What it's like |
 | :--- | :---: | :---: | :--- |
-| **Up** | **30%** | ~5V | Slow — best for testing and tight spaces |
-| **Middle** | **60%** | ~11V | About what the car had stock |
+| **Up** | **70%** | ~12.6V | Stock 12V motor speed — good for testing & cruising |
+| **Middle** | **83%** | ~15V | Brisk everyday driving (slight boost over 12V) |
 | **Down** | **100%** | ~18V | ⚠️ **Danger zone:** 50% over a 12V motor — overheats quickly and can burn out motors or strip gearboxes. Best saved for short full-throttle bursts |
 
 <details>
@@ -184,10 +184,12 @@ First, **power the receiver** so it can save settings: plug its `CH1` port into 
 
 On the **FlySky FS-i6X**, hold **OK** to open the menu:
 
-1. **System → Aux. switches:** turn on **SwA** and **SwC**.
+1. **System → Aux. switches:** turn on **SwA** and **SwC**, and set **Ch** to **8** *(so `VrA` and `VrB` work on CH7–CH8 — optional)*.
 2. **Functions setup → Aux. channels:**
    - **Channel 5** = `SwA` *(arm / kill)*
    - **Channel 6** = `SwC` *(speed)*
+   - **Channel 7** = `VrA` *(accel / soft-start — optional)*
+   - **Channel 8** = `VrB` *(brake / coast — optional)*
    - Hold **CANCEL** to save.
 3. **System → RX setup → Output mode → PPM.** Unplug the USB cable for 2 seconds and plug it back in so the receiver restarts.
 4. **Failsafe:** put **SwA up** and **sticks centred**, then go to **System → RX setup → Failsafe** and set **Channel 5** and **Channel 2** to **On**.
@@ -196,9 +198,8 @@ On the **FlySky FS-i6X**, hold **OK** to open the menu:
 > **Your radio's menu might look a bit different** — these are where the settings sit on the FlySky FS-i6X. Check both **System** and **Functions setup** on your controller; if you can't find a setting, ask an AI (or share a photo of your screen) to walk you through finding it.
 
 > [!TIP]
-> **Want more channels (e.g. CH7–CH8 for extra knobs, switches, lights, or a 3rd motor)?**
-> 1. **System → Aux. switches:** turn on any extra switches (`SwB`, `SwD`) and change **`Ch`** from `6` to **`8`** *(or `10` — PPM sends up to **8 channels** `CH1–CH8` on the FS-i6X)*. **Hold CANCEL** to save.
-> 2. **Functions setup → Aux. channels:** set **`Channel 7`** and **`Channel 8`** to any free switch or knob (`VrA`, `VrB`, `SwB`, or `SwD` — for example `CH7 = VrA`, `CH8 = VrB` for live dials). **Hold CANCEL** to save.
+> **Using `CH7–CH8` (or adding extra switches for lights / a 3rd motor):**
+> `RideOnRC.ino` already listens for **`CH7 = VrA`** (soft-start / accel) and **`CH8 = VrB`** (brake / coast). To enable them, make sure **`Ch`** is set to **`8`** *(or `10` — PPM sends up to **8 channels** `CH1–CH8` on the FS-i6X)* under **System → Aux. switches**, then assign `Channel 7` and `Channel 8` under **Functions setup → Aux. channels** and **hold CANCEL** to save. You can also turn on `SwB`/`SwD` and swap them onto `CH7–CH8` (or ask an AI to wire them to lights or a 3rd motor).
 
 > [!WARNING]
 > **Don't skip the failsafe**, or the car will keep going if the transmitter turns off or loses signal. For example, if you're driving in the yard at 100% and the signal drops, it could keep going straight into a tree, a fence, or out onto the road — bad for the car and dangerous for anything in its path.
@@ -207,10 +208,12 @@ On the **FlySky FS-i6X**, hold **OK** to open the menu:
 
 | Control | What it does |
 | :--- | :--- |
-| **Right stick** (up / down) | Throttle — let go and it stops |
-| **Left stick** (left / right) | Steering |
+| **Right stick** (up / down) | Throttle — past 80% snaps to 100%; let go and it slows/stops |
+| **Left stick** (left / right) | Steering — past 80% snaps to 100%; auto cools down after 2.5 s full lock |
 | **SwA** (top-left toggle) | **Arm / kill:** flip **up, then down** (with throttle centred) to arm. Flip **up** anytime to stop everything |
-| **SwC** (3-way switch) | **Top speed:** Up = 30%, Middle = 60%, Down = 100% |
+| **SwC** (3-way switch) | **Top speed:** Up = 70% (~12.6V), Middle = 83% (~15V), Down = 100% (~18V) |
+| **VrA** (left top knob) | **Accel / soft-start (`CH7`):** Left = 2.5 s soft start ↔ Right = 0 s instant power & reverse |
+| **VrB** (right top knob) | **Brake / coast (`CH8`):** Left = 4 s slow roll-out · Mid = 2 s · Right = 0 s instant brake |
 
 ---
 
@@ -321,7 +324,7 @@ Before the battery goes on, **every time**:
 
 Then test in order:
 1. Turn the **transmitter on first**, then flip the car's **main switch on**.
-2. Set **SwC up (30% speed)**, then flip **SwA up and down** to arm.
+2. Set **SwC up (70% speed)**, then flip **SwA up and down** to arm.
 3. Gently test steering and throttle with the wheels still in the air.
 
 > [!WARNING]
@@ -343,7 +346,7 @@ Once steering, throttle and the kill switch all behave properly, put the wheels 
 | LED blinking slowly, motors won't move | Car isn't armed — centre the right stick and flip **SwA up, then down** |
 | `SwA` or `SwC` don't work (a knob moves CH5/CH6 instead) | Turn on **SwA** and **SwC** under **System → Aux. switches** on the transmitter |
 | Car keeps running if you turn the transmitter off | Set **Failsafe** On for CH5 and CH2 (step 3) |
-| Steering motor gets hot or buzzes at full turn | Lower `STEER_POWER` (default `70`) at the top of `RideOnRC.ino` |
+| Steering motor gets hot or buzzes at full turn | Lower `STEER_POWER` (default `83`) at the top of `RideOnRC.ino` |
 | Rear motor or gearbox getting hot | Lower `MOTOR_MAX_VOLTS` (try `12.0` to `14.0` for stock 12V motors) |
 
 ---
