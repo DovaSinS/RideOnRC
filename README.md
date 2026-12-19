@@ -178,6 +178,8 @@ The first half is done **safely on your desk over USB** — no battery or motors
 
 ## 3. Set up the radio
 
+![FlySky FS-i6X controller and menu guide](controls.svg)
+
 First, **power the receiver** so it can save settings: plug its `CH1` port into the Nano (`S → D2`, `+ → 5V`, `− → GND`) and plug the Nano into USB, just like in [step 4](#4-quick-bench-test). Turn the transmitter on and check the receiver's red LED goes solid (if it blinks fast, pair them using the bind plug that came in the box).
 
 On the **FlySky FS-i6X**, hold **OK** to open the menu:
@@ -189,6 +191,9 @@ On the **FlySky FS-i6X**, hold **OK** to open the menu:
    - Hold **CANCEL** to save.
 3. **System → RX setup → Output mode → PPM.** Unplug the USB cable for 2 seconds and plug it back in so the receiver restarts.
 4. **Failsafe:** put **SwA up** and **sticks centred**, then go to **System → RX setup → Failsafe** and set **Channel 5** and **Channel 2** to **On**.
+
+> [!NOTE]
+> **Your radio's menu might look a bit different** — these are where the settings sit on the FlySky FS-i6X. Check both **System** and **Functions setup** on your controller; if you can't find a setting, ask an AI (or share a photo of your screen) to walk you through finding it.
 
 > [!WARNING]
 > **Don't skip the failsafe**, or the car will keep going if the transmitter turns off or loses signal. For example, if you're driving in the yard at 100% and the signal drops, it could keep going straight into a tree, a fence, or out onto the road — bad for the car and dangerous for anything in its path.
