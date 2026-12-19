@@ -79,7 +79,7 @@ The first half is done **safely on your desk over USB** — no battery or motors
 | **5** | [Strip the car](#5-strip-the-car) — find & label rear + steering motor wires | In the car |
 | **6** | [Wire it up](#6-wire-it-up) — thin jumper wires first, thick power wires second | On the bench |
 | **7** | [Mount it](#7-mount-it) — screw down, separate signal & power, hot-glue plugs | On the board |
-| **8** | [Safety check and first drive](#8-safety-check-and-first-drive) — meter check, wheels off ground, test | Driveway |
+| **8** | [Safety check and first drive](#8-safety-check-and-first-drive) — polarity check, wheels off ground, test | Driveway |
 
 ---
 
@@ -112,7 +112,7 @@ The first half is done **safely on your desk over USB** — no battery or motors
 | Photo | Part | What it's for | My order | Buy |
 | :---: | :--- | :--- | :---: | :---: |
 | <img src="images/twin-core-wire.jpg" width="64" alt="Shielded twin-core wire"> | **Shielded twin-core wire**, 15A (16 AWG), 5 m+ | Battery & motors (shielding blocks radio noise) | 5 m+ | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=shielded+twin+core+automotive+wire) |
-| <img src="images/jumper-wires.jpg" width="64" alt="Female jumper wires"> | **Jumper wires** — get **all 3 kinds** (`F–F`, `M–F`, `M–M`) in 10, 20 & 30 cm | **Solder-free option** on Nano & driver pins — also makes **bench testing** way nicer; use hook-up wire rolls below for longer runs | 120 × M–F, 20 cm · $9.85 | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=dupont+jumper+wires+kit+male+female) |
+| <img src="images/jumper-wires.jpg" width="64" alt="Female jumper wires"> | **Jumper wires** — get **all 3 kinds** (`F–F`, `M–F`, `M–M`) in 10, 20 & 30 cm | **Solder-free option** on Nano & driver pins *(fully solder-free with the screw-terminal board)* — also makes **bench testing** way nicer; use hook-up wire rolls below for longer runs | 120 × M–F, 20 cm · $9.85 | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=dupont+jumper+wires+kit+male+female) |
 | <img src="images/hookup-wire-rolls.jpg" width="64" alt="8-colour light-duty hook-up wire rolls"> | **Light-duty hook-up wire rolls** *(optional swap for jumpers)* | Cut your own lengths for longer **signal** runs (rated **~1A max** — signal/5V only, never battery or motor power). Heaps left over for future projects | Optional *(25 m rolls · ~$30)* | [**Jaycar&nbsp;↗**](https://www.jaycar.com.au/light-duty-hook-up-wire-pack-8-colours/p/WH3009) |
 | <img src="images/usb-cable.jpg" width="64" alt="USB cable for Arduino Nano"> | **USB cable for the Nano** | Loading the code (Mini-B or USB-C — check your Nano) | Already had | — |
 
@@ -263,7 +263,7 @@ Make sure the **battery is disconnected and the main switch is OFF** while wirin
 | Driver B (steering) `RPWM` / `LPWM` / `R_EN + L_EN` | Nano `D3` / `D11` / `D8` |
 | Both drivers `VCC` / `GND` | Nano `5V` / `GND` |
 
-**How to wire the shared pins cleanly (if you aren't using a screw-terminal board):**
+**How to wire the shared pins cleanly (if you aren't using a screw-terminal board):** *(solder or use small crimp/splitter connectors)*
 - **3 `5V` wires → 1 plug (`5V`):** twist receiver `+`, Driver A `VCC`, and Driver B `VCC` *(red in the picture)* together and solder to **one** female jumper.
 - **3 `GND` wires → 1 plug (`GND`):** twist receiver `−`, Driver A `GND`, and Driver B `GND` *(black in the picture)* together and solder to **one** female jumper.
 - **Both `EN` wires per driver → 1 plug (`D7` / `D8`):** twist `R_EN` and `L_EN` *(brown in the picture)* together on each driver and solder to **one** female jumper.
@@ -366,7 +366,7 @@ This project includes an [`AGENTS.md`](AGENTS.md) file written specifically for 
 Open this folder in an AI coding tool (Claude Code, Copilot, Cursor, Antigravity, etc. — they read `AGENTS.md` automatically), or paste `AGENTS.md` and `RideOnRC.ino` into an AI chat and ask things like:
 
 - *"I want two rear motors. What do I add?"*
-- *"How do I switch to tank steering?"* *(`MODE_TANK` is already in the code, but it's only worth it with one motor per side and swivel caster front wheels, like a wheelchair — not on a normal steered ride-on car. The tight-corner one-pushes / inside-slows `%` trick for steered cars isn't added yet — that's turning mode below.)*
+- *"How do I switch to tank steering?"* *(`MODE_TANK` is already in the code, but it's only worth it with one motor per side and swivel caster front wheels, like a wheelchair — not on a normal steered ride-on car. The tight-corner one-pushes / inside-slows `%` trick for steered cars isn't added yet — that's turning mode in [Future plans](#future-plans) above.)*
 - *"I want bigger motors, like 2 × 200W 12V in tank mode. What controller, wire and fuse do I need?"*
 - *"I have a cheaper radio with 4 channels."*
 - *"Add turning mode."* *(Not built yet — see [Future plans](#future-plans) above.)*
