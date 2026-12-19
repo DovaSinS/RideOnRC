@@ -13,12 +13,12 @@
 
 <p>
   <a href="#overview">Overview</a> ·
-  <a href="#1-get-the-parts">Parts List</a> ·
-  <a href="#build-guide">Build Guide</a> ·
+  <a href="#1-get-the-parts">Parts&nbsp;List</a> ·
+  <a href="#build-guide">Build&nbsp;Guide</a> ·
   <a href="#6-wire-it-up">Wiring</a> ·
   <a href="#quick-troubleshooting">Troubleshooting</a> ·
-  <a href="#future-plans">Future Plans</a> ·
-  <a href="#want-more-ask-an-ai">Ask an AI</a>
+  <a href="#future-plans">Future&nbsp;Plans</a> ·
+  <a href="#want-more-ask-an-ai">Ask&nbsp;an&nbsp;AI</a>
 </p>
 
 </div>
@@ -93,37 +93,37 @@ The first half is done **safely on your desk over USB** — no battery or motors
 
 | Photo | Part | What it's for | My order | Buy |
 | :---: | :--- | :--- | :---: | :---: |
-| <img src="images/rc-radio.jpg" width="64" alt="RC transmitter and receiver"> | **FlySky FS-i6X** + **FS-iA10B** or **FS-iA6B** receiver | Driving the car | **Need 1 set** *(I bought `FS-iA10B` · $119.89)* | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=flysky+fs-i6x+receiver) |
-| <img src="images/arduino-nano.jpg" width="64" alt="Arduino Nano"> | **Arduino Nano** *(soldered pins)* | The brain | **Need 1** *(I bought pack of 5 · $34.95, ~$7 ea)* | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=arduino+nano+v3) |
-| <img src="images/bts7960.jpg" width="64" alt="BTS7960 motor controller"> | **BTS7960 motor controller** *(IBT_2)* | 1 rear motor, 1 steering | **Need 2** *(I bought pack of 5 · $43.42, ~$8.70 ea)* | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=bts7960+motor+driver) |
-| <img src="images/ubec.jpg" width="64" alt="5V 3A UBEC"> | **5V UBEC** *(Hobbywing 3A)* | Powers Nano & receiver safely | **Need 1** *($9.50)* | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=hobbywing+3a+ubec) |
-| <img src="images/screw-terminal.jpg" width="64" alt="Nano screw-terminal board"> | **Nano screw-terminal board** *(optional)* | Pop Nano out easily | **Need 1** *(optional · $9.21)* | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=nano+screw+terminal+adapter) |
+| <img src="images/rc-radio.jpg" width="64" alt="RC transmitter and receiver"> | **FlySky FS-i6X** + **FS-iA10B** or **FS-iA6B** receiver | Driving the car | **Need 1 set** *(I bought `FS-iA10B` · $119.89)* | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=flysky+fs-i6x+receiver) |
+| <img src="images/arduino-nano.jpg" width="64" alt="Arduino Nano"> | **Arduino Nano** *(soldered pins)* | The brain | **Need 1** *(I bought pack of 5 · $34.95, ~$7 ea)* | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=arduino+nano+v3) |
+| <img src="images/bts7960.jpg" width="64" alt="BTS7960 motor controller"> | **BTS7960 motor controller** *(IBT_2)* | 1 rear motor, 1 steering | **Need 2** *(I bought pack of 5 · $43.42, ~$8.70 ea)* | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=bts7960+motor+driver) |
+| <img src="images/ubec.jpg" width="64" alt="5V 3A UBEC"> | **5V UBEC** *(Hobbywing 3A)* | Powers Nano & receiver safely | **Need 1** *($9.50)* | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=hobbywing+3a+ubec) |
+| <img src="images/screw-terminal.jpg" width="64" alt="Nano screw-terminal board"> | **Nano screw-terminal board** *(optional)* | Pop Nano out easily | **Need 1** *(optional · $9.21)* | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=nano+screw+terminal+adapter) |
 
 ### 🔋 Power
 
 | Photo | Part | What it's for | My order | Buy |
 | :---: | :--- | :--- | :---: | :---: |
-| <img src="images/battery-adapter.jpg" width="64" alt="18V tool battery and adapter"> | **18V tool battery + adapter** | 3D printed for my Ozito 4Ah — great range, lasts ages | Already had | [![Printables](https://img.shields.io/badge/Printables-FA6831?style=flat-square)](https://www.printables.com/search/models?q=ozito%20battery%20adapter) [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=18v+battery+adapter+power+wheels) |
-| <img src="images/blade-fuses.jpg" width="64" alt="Inline blade fuse holder and fuses"> | **Fuse holder + 10–12A blade fuse** | Blows before the wire can melt *(budget trick: skip the holder and plug a blade fuse into 2 female spade connectors with heat shrink + tape)* | 1 | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=inline+blade+fuse+holder) |
-| <img src="images/toggle-switch.jpg" width="64" alt="20A toggle switch"> | **Main switch** *(20A toggle)* | Cuts all battery power | 1 | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=20a+toggle+switch) |
+| <img src="images/battery-adapter.jpg" width="64" alt="18V tool battery and adapter"> | **18V tool battery + adapter** | 3D printed for my Ozito 4Ah — great range, lasts ages | Already had | [**Printables&nbsp;↗**](https://www.printables.com/search/models?q=ozito%20battery%20adapter)<br>[**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=18v+battery+adapter+power+wheels) |
+| <img src="images/blade-fuses.jpg" width="64" alt="Inline blade fuse holder and fuses"> | **Fuse holder + 10–12A blade fuse** | Blows before the wire can melt *(budget trick: skip the holder and plug a blade fuse into 2 female spade connectors with heat shrink + tape)* | 1 | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=inline+blade+fuse+holder) |
+| <img src="images/toggle-switch.jpg" width="64" alt="20A toggle switch"> | **Main switch** *(20A toggle)* | Cuts all battery power | 1 | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=20a+toggle+switch) |
 
 ### 🔌 Wires
 
 | Photo | Part | What it's for | My order | Buy |
 | :---: | :--- | :--- | :---: | :---: |
-| <img src="images/twin-core-wire.jpg" width="64" alt="Shielded twin-core wire"> | **Shielded twin-core wire**, 15A (16 AWG), 5 m+ | Battery & motors (shielding blocks radio noise) | 5 m+ | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=shielded+twin+core+automotive+wire) |
-| <img src="images/jumper-wires.jpg" width="64" alt="Female jumper wires"> | **Jumper wires** — get **all 3 kinds** (`F–F`, `M–F`, `M–M`) in 10, 20 & 30 cm | **Solder-free option** on Nano & driver pins — also makes **bench testing** way nicer; use hook-up wire rolls below for longer runs | 120 × M–F, 20 cm · $9.85 | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=dupont+jumper+wires+kit+male+female) |
-| <img src="images/hookup-wire-rolls.jpg" width="64" alt="8-colour light-duty hook-up wire rolls"> | **Light-duty hook-up wire rolls** *(optional swap for jumpers)* | Cut your own lengths for longer **signal** runs (rated **~1A max** — signal/5V only, never battery or motor power). Heaps left over for future projects | Optional *(25 m rolls · ~$30)* | [![Jaycar Wire](https://img.shields.io/badge/Jaycar-Hook--up%20Wire-E31837?style=flat-square)](https://www.jaycar.com.au/light-duty-hook-up-wire-pack-8-colours/p/WH3009) |
+| <img src="images/twin-core-wire.jpg" width="64" alt="Shielded twin-core wire"> | **Shielded twin-core wire**, 15A (16 AWG), 5 m+ | Battery & motors (shielding blocks radio noise) | 5 m+ | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=shielded+twin+core+automotive+wire) |
+| <img src="images/jumper-wires.jpg" width="64" alt="Female jumper wires"> | **Jumper wires** — get **all 3 kinds** (`F–F`, `M–F`, `M–M`) in 10, 20 & 30 cm | **Solder-free option** on Nano & driver pins — also makes **bench testing** way nicer; use hook-up wire rolls below for longer runs | 120 × M–F, 20 cm · $9.85 | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=dupont+jumper+wires+kit+male+female) |
+| <img src="images/hookup-wire-rolls.jpg" width="64" alt="8-colour light-duty hook-up wire rolls"> | **Light-duty hook-up wire rolls** *(optional swap for jumpers)* | Cut your own lengths for longer **signal** runs (rated **~1A max** — signal/5V only, never battery or motor power). Heaps left over for future projects | Optional *(25 m rolls · ~$30)* | [**Jaycar&nbsp;↗**](https://www.jaycar.com.au/light-duty-hook-up-wire-pack-8-colours/p/WH3009) |
 | <img src="images/usb-cable.jpg" width="64" alt="USB cable for Arduino Nano"> | **USB cable for the Nano** | Loading the code (Mini-B or USB-C — check your Nano) | Already had | — |
 
 ### 🛠️ Tools & Tidy-up
 
 | Photo | Part | What it's for | My order | Buy |
 | :---: | :--- | :--- | :---: | :---: |
-| <img src="images/multimeter.jpg" width="64" alt="Digital multimeter"> | **Cheap multimeter** *(optional)* | Handy for double-checking `+` and `−` before power-on | Didn't use one | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=digital+multimeter) |
-| <img src="images/crimper.jpg" width="64" alt="Wire crimper and crimp connectors"> | **Crimper + crimp connectors** | Joining thick wires with no soldering (spade, butt & ring connectors) | Already had | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=crimp+connector+kit+crimper) |
+| <img src="images/multimeter.jpg" width="64" alt="Digital multimeter"> | **Cheap multimeter** *(optional)* | Handy for double-checking `+` and `−` before power-on | Didn't use one | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=digital+multimeter) |
+| <img src="images/crimper.jpg" width="64" alt="Wire crimper and crimp connectors"> | **Crimper + crimp connectors** | Joining thick wires with no soldering (spade, butt & ring connectors) | Already had | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=crimp+connector+kit+crimper) |
 | 🧰 | **Basic hand tools** *(screwdriver, drill, wire cutters, pliers)* | Tightening terminals, cutting/stripping wire, and drilling mounting holes | Already had | Hardware shop |
-| <img src="images/heat-shrink.jpg" width="64" alt="Heat shrink tubing"> | **Cable sleeve** (12 & 25 mm), **heat shrink**, zip ties | Making it look neat | Rolls | [![eBay](https://img.shields.io/badge/eBay-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=braided+cable+sleeve) [![Heat Shrink](https://img.shields.io/badge/Heat%20Shrink-0064D2?style=flat-square)](https://www.ebay.com.au/sch/i.html?_nkw=heat+shrink+kit) |
+| <img src="images/heat-shrink.jpg" width="64" alt="Heat shrink tubing"> | **Cable sleeve** (12 & 25 mm), **heat shrink**, zip ties | Making it look neat | Rolls | [**eBay&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=braided+cable+sleeve)<br>[**Heat&nbsp;Shrink&nbsp;↗**](https://www.ebay.com.au/sch/i.html?_nkw=heat+shrink+kit) |
 | <img src="images/mounting-board.jpg" width="64" alt="Acrylic mounting board with standoffs and zip ties"> | **Mounting board or box** *(ABS sheet, ABS project box, plexiglass, MDF — even a cardboard box to start)* | Holds or houses the controller | 1 sheet | Hardware shop |
 
 ### Cost breakdown, cheaper swaps & future projects
@@ -194,6 +194,11 @@ On the **FlySky FS-i6X**, hold **OK** to open the menu:
 
 > [!NOTE]
 > **Your radio's menu might look a bit different** — these are where the settings sit on the FlySky FS-i6X. Check both **System** and **Functions setup** on your controller; if you can't find a setting, ask an AI (or share a photo of your screen) to walk you through finding it.
+
+> [!TIP]
+> **Want more channels (e.g. CH7–CH8 for extra knobs, switches, lights, or a 3rd motor)?**
+> 1. **System → Aux. switches:** turn on any extra switches (`SwB`, `SwD`) and change **`Ch`** from `6` to **`8`** *(or `10` — PPM sends up to **8 channels** `CH1–CH8` on the FS-i6X)*. **Hold CANCEL** to save.
+> 2. **Functions setup → Aux. channels:** set **`Channel 7`** and **`Channel 8`** to any free switch or knob (`VrA`, `VrB`, `SwB`, or `SwD` — for example `CH7 = VrA`, `CH8 = VrB` for live dials). **Hold CANCEL** to save.
 
 > [!WARNING]
 > **Don't skip the failsafe**, or the car will keep going if the transmitter turns off or loses signal. For example, if you're driving in the yard at 100% and the signal drops, it could keep going straight into a tree, a fence, or out onto the road — bad for the car and dangerous for anything in its path.
